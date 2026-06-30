@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
+/* ── 디자인 토큰 (라이트) — FarmTok 브랜드 바이올렛(#A860F0) ── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: oklch(0.99 0.004 300);
+  --foreground: oklch(0.18 0.012 300);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.012 300);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.012 300);
+  --primary: oklch(0.63 0.21 304);
+  --primary-foreground: oklch(0.99 0.01 304);
+  --secondary: oklch(0.96 0.012 300);
+  --secondary-foreground: oklch(0.3 0.04 304);
+  --muted: oklch(0.965 0.006 300);
+  --muted-foreground: oklch(0.52 0.02 300);
+  --accent: oklch(0.95 0.03 304);
+  --accent-foreground: oklch(0.34 0.09 304);
+  --destructive: oklch(0.58 0.22 27);
+  --border: oklch(0.9 0.012 300);
+  --input: oklch(0.9 0.012 300);
+  --ring: oklch(0.63 0.21 304);
+  /* 시그니처 보조 액센트(오렌지 #F07830) — 보라→오렌지 그라데이션용 */
+  --brand-orange: oklch(0.7 0.17 48);
+  --radius: 0.75rem;
 }
 
+/* ── 디자인 토큰 (다크) ─────────────────────────────── */
+.dark {
+  --background: oklch(0.16 0.012 300);
+  --foreground: oklch(0.96 0.005 300);
+  --card: oklch(0.21 0.015 300);
+  --card-foreground: oklch(0.96 0.005 300);
+  --popover: oklch(0.21 0.015 300);
+  --popover-foreground: oklch(0.96 0.005 300);
+  --primary: oklch(0.72 0.18 304);
+  --primary-foreground: oklch(0.16 0.02 304);
+  --secondary: oklch(0.27 0.02 300);
+  --secondary-foreground: oklch(0.96 0.005 300);
+  --muted: oklch(0.27 0.02 300);
+  --muted-foreground: oklch(0.72 0.02 300);
+  --accent: oklch(0.33 0.05 304);
+  --accent-foreground: oklch(0.96 0.005 300);
+  --destructive: oklch(0.62 0.2 25);
+  --border: oklch(0.3 0.02 300);
+  --input: oklch(0.32 0.02 300);
+  --ring: oklch(0.72 0.18 304);
+  --brand-orange: oklch(0.74 0.15 48);
+}
+
+/* ── Tailwind 토큰 매핑 ─────────────────────────────── */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-orange: var(--brand-orange);
+  --font-sans: var(--font-sans-kr), ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--color-border);
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
 }
